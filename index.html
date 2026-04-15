@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音乐可视化播放器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">MusicViz</div>
+            <div class="menu">
+                <div class="menu-item active">
+                    <span>📚</span>
+                    <span>播放列表</span>
+                </div>
+            </div>
+            <div class="playlist">
+                <div class="upload-btn">
+                    <label for="fileInput">+ 添加音乐</label>
+                    <input type="file" id="fileInput" accept="audio/*" multiple>
+                </div>
+                <div class="song-list" id="songList"></div>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <div class="visualization-container">
+                <canvas id="visualizer"></canvas>
+            </div>
+            
+            <div class="player-controls">
+                <div class="song-info">
+                    <h3 id="songName">选择音乐开始播放</h3>
+                    <p id="songArtist">--</p>
+                </div>
+                
+                <div class="progress-container">
+                    <span id="currentTime">0:00</span>
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <span id="duration">0:00</span>
+                </div>
+                
+                <div class="controls">
+                    <button class="control-btn" id="prevBtn">⏮️</button>
+                    <button class="control-btn" id="playBtn">▶️</button>
+                    <button class="control-btn" id="nextBtn">⏭️</button>
+                </div>
+                
+                <div class="volume-control">
+                    <span>🔊</span>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
